@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  * See templating function for reference: \Pressbooks\Modules\Export\Export loadTemplate()
  */

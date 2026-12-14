@@ -2,7 +2,7 @@
 /**
  * Shortcuts for template designers who don't use real namespaces, and other helper functions.
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 

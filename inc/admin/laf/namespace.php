@@ -2,7 +2,7 @@
 /**
  * Administration interface look and feel.
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 // TODO: Security audit

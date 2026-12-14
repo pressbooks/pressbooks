@@ -2,7 +2,7 @@
 /**
  * Contains support for foreign language typography in editor, webBooks, EBOOK and PDF exports.
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 

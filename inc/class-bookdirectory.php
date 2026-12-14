@@ -2,7 +2,7 @@
 /**
  * Generic utility functions for Book directory.
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 

@@ -3,7 +3,7 @@
  * Contains all procedures which will be run on 'wp_initialize_site' hook, register_activation_hook, and
  * register_deactivation_hook
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 

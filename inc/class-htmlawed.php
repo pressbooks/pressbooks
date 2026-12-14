@@ -2,7 +2,7 @@
 /**
  * Guess we gotta do this ourselves.
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  * @since 3.9.8.2
  */

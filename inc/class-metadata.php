@@ -4,7 +4,7 @@
  *  + Handle the custom metadata post, i.e. "Book Information". There should only be one metadata post per book.
  *  + Perform upgrades on individual books as Pressbooks evolves.
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 

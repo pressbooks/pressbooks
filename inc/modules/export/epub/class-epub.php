@@ -3,7 +3,7 @@
  * EPUB Export class.
  *
  * @package Pressbooks
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 

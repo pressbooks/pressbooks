@@ -2,7 +2,7 @@
 /**
  * Handles cloning content via the Pressbooks REST API v2.
  *
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 

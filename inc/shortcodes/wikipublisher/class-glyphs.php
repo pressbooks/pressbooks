@@ -6,7 +6,7 @@
  * @deprecated
  * @see      http://www.wikipublisher.org/wiki/Pressbooks/GreekAndHebrew
  *
- * @author   Pressbooks <code@pressbooks.com>
+ * @author   Pressbooks <tech@pressbooks.com>
  * @license  GPLv3 (or any later version)
  */
 

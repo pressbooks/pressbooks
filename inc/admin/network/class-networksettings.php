@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 // @phpcs:disable Pressbooks.Security.EscapeOutput.OutputNotEscaped

@@ -3,7 +3,7 @@
  * Ensures compatibility between Pressbooks and the server environment
  *
  * @package Pressbooks
- * @author  Book Oven Inc. <code@pressbooks.com>
+ * @author  Book Oven Inc. <tech@pressbooks.com>
  * @license GPLv3 (or any later version)
  */
 // TODO: Security audit
