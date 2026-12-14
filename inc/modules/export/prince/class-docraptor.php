@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  Pressbooks <tech@pressbooks.com>
+ * @author  Pressbooks
  * @license GPLv2 (or any later version))
  */
 

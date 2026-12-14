@@ -2,7 +2,7 @@
 /**
  * $_SESSION functions.
  *
- * @author  Pressbooks <tech@pressbooks.com>
+ * @author  Pressbooks
  * @license GPLv3 (or any later version)
  */
 

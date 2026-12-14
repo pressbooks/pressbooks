@@ -2,7 +2,7 @@
 /**
  * Change core WordPress strings using $overrides array.
  *
- * @author  Pressbooks <tech@pressbooks.com>
+ * @author  Pressbooks
  * @license GPLv3 (or any later version)
  * @see     l10n/namespace.php
  */

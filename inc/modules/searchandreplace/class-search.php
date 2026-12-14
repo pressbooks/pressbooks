@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  Book Oven Inc. <tech@pressbooks.com>
+ * @author  Book Oven Inc.
  * @license GPLv3+
  */
 
