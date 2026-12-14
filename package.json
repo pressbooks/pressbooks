@@ -48,7 +48,7 @@
     "publishing",
     "webbooks"
   ],
-  "author": "Book Oven Inc. <code@pressbooks.com>",
+  "author": "Book Oven Inc. <tech@pressbooks.com>",
   "license": "GPL-3.0-or-later",
   "bugs": {
     "url": "https://github.com/pressbooks/pressbooks/issues"

@@ -15,7 +15,7 @@ The following is a set of guidelines for contributing to Pressbooks (thanks to t
     
 ## Code of Conduct
 
-This project adheres to the Contributor Covenant [code of conduct](https://github.com/pressbooks/pressbooks?tab=coc-ov-file#readme). By participating, you are expected to uphold this code. Please report unacceptable behaviour to [code@pressbooks.com](mailto:code@pressbooks.com).
+This project adheres to the Contributor Covenant [code of conduct](https://github.com/pressbooks/pressbooks?tab=coc-ov-file#readme). By participating, you are expected to uphold this code. Please report unacceptable behaviour to [tech@pressbooks.com](mailto:tech@pressbooks.com).
 
 ## Filing Bugs and Enhancement Suggestions
 

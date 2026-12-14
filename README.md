@@ -1,5 +1,5 @@
 # Pressbooks
-Contributors: Pressbooks <code@pressbooks.com>
+Contributors: Pressbooks <tech@pressbooks.com>
 Tags: ebooks, publishing, webbooks
 Requires at least: 7.1.5
 Tested up to: 7.1.5
