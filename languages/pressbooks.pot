@@ -8,11 +8,11 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-01T16:09:21+00:00\n"
+"POT-Creation-Date: 2026-12-14T19:54:23+00:00\n"
 "Project-Id-Version: Pressbooks 6.46.2\n"
 "Report-Msgid-Bugs-To: https://github.com/pressbooks/pressbooks/issues\n"
 "X-Domain: pressbooks\n"
-"X-Generator: WP-CLI 3.0.0\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: pressbooks.php:3
@@ -5010,6 +5010,10 @@ msgstr ""
 
 #: inc/modules/import/odf/class-odt.php:342
 msgid "Bad or corrupted META-INF/manifest.xml"
+msgstr ""
+
+#: inc/modules/import/odf/class-odt.php:346
+msgid "Bad or corrupted content.xml"
 msgstr ""
 
 #: inc/modules/import/ooxml/class-docx.php:253
