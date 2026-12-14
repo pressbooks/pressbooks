@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.46.3](https://github.com/pressbooks/pressbooks/compare/6.46.2...6.46.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* harden XML parsing when importing DOCX and ODT files ([#4634](https://github.com/pressbooks/pressbooks/issues/4634)) ([c9cada0](https://github.com/pressbooks/pressbooks/commit/c9cada091ac9bd890f5e43fb40a9a2b713e58637))
+
 ## [6.46.2](https://github.com/pressbooks/pressbooks/compare/6.46.1...6.46.2) (2026-11-25)
 
 
