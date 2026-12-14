@@ -3,7 +3,7 @@
  * Parses raw epubcheck output and renders it as a human-readable report.
  *
  * @package Pressbooks
- * @author  Pressbooks <code@pressbooks.com>
+ * @author  Pressbooks
  * @license GPLv3 (or any later version)
  */
 

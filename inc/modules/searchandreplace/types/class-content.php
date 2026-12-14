@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  Book Oven Inc. <code@pressbooks.com>
+ * @author  Book Oven Inc.
  * @license GPLv3+
  */
 // TODO: Security audit

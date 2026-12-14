@@ -8,13 +8,14 @@
 	"authors": [
 		{
 			"name": "Book Oven Inc.",
-			"email": "code@pressbooks.com",
+			"email": "tech@pressbooks.com",
 			"homepage": "https://pressbooks.com"
 		}
 	],
 	"keywords": ["ebooks", "publishing", "webbooks"],
 	"support": {
-		"email": "code@pressbooks.com",
+		"email": "tech@pressbooks.com",
+		"security": "https://github.com/pressbooks/pressbooks/security/policy",
 		"issues": "https://github.com/pressbooks/pressbooks/issues/",
 		"forum": "https://pressbooks.community",
 		"docs": "https://pressbooks.org/user-docs/",
