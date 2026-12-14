@@ -26,6 +26,7 @@ tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
 
 require $_tests_dir . '/includes/bootstrap.php';
 require 'utils-trait.php';
+require 'recording-stream-wrapper.php';
 
 // Load test-only shims for custom fonts namespace (must be loaded after plugin)
 if ( file_exists( __DIR__ . '/bootstrap-customfonts-shim.php' ) ) {

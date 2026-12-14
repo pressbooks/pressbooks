@@ -958,25 +958,15 @@ class Docx extends Import {
 			return $content;
 		}
 
-		$collapsed = preg_replace( '/\s+/', '', $content );
-		if ( preg_match( '/<!DOCTYPE/i', $collapsed ) ) {
-			// Invalid XML: Detected use of illegal DOCTYPE
-			return false;
-		}
-
 		// trouble with simplexmlelement and elements with dashes
 		// (ODT's are ripe with dashes), so giving it to the DOM
-		// TODO: remove when we get rid of php 7.4 support
-		if ( PHP_VERSION_ID < 80000 ) {
-			$old_value = libxml_disable_entity_loader( true );
-		}
-
 		$xml = new \DOMDocument();
-		$xml->loadXML( $content, LIBXML_NOBLANKS | LIBXML_NOENT | LIBXML_NONET | LIBXML_XINCLUDE | LIBXML_NOERROR | LIBXML_NOWARNING );
+		$xml->loadXML( $content, LIBXML_NOBLANKS | LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 
-		// TODO: remove when we get rid of php 7.4 support
-		if ( PHP_VERSION_ID < 80000 ) {
-			libxml_disable_entity_loader( $old_value );
+		// OOXML never declares a DTD. Check the parsed document rather than the raw
+		// bytes: a DOCTYPE in a UTF-16 document does not match a byte pattern.
+		if ( null !== $xml->doctype ) {
+			return false;
 		}
 
 		return $xml;

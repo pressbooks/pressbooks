@@ -313,4 +313,38 @@ https://youtu.be/Lqqsp8soXTo
 		}
 		return $steps;
 	}
+
+	/**
+	 * Write a zip archive (a .docx or .odt package) from a map of entry names to contents.
+	 *
+	 * @param string $path Where to write the archive
+	 * @param array $entries Entry name => entry contents
+	 * @return string The archive path
+	 */
+	private function _createZip( string $path, array $entries ): string {
+		$zip = new \ZipArchive();
+		$zip->open( $path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE );
+		foreach ( $entries as $name => $contents ) {
+			$zip->addFromString( $name, $contents );
+		}
+		$zip->close();
+
+		return $path;
+	}
+
+	/**
+	 * Encode an XML string the way a word processor would save it: as is for UTF-8,
+	 * or as UTF-16LE with a byte order mark for UTF-16.
+	 *
+	 * @param string $xml UTF-8 XML whose declaration names $encoding
+	 * @param string $encoding 'UTF-8' or 'UTF-16'
+	 * @return string
+	 */
+	private function _encodeXml( string $xml, string $encoding ): string {
+		if ( 'UTF-16' === $encoding ) {
+			return "\xFF\xFE" . mb_convert_encoding( $xml, 'UTF-16LE', 'UTF-8' );
+		}
+
+		return $xml;
+	}
 }
