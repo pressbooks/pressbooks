@@ -569,6 +569,83 @@ class ApiTest extends \WP_UnitTestCase {
 	/**
 	 * @group api
 	 */
+	public function test_private_book_rest_endpoints_require_authorization() {
+		$server = $this->_setupBookApi();
+
+		$author_id = $this->factory()->user->create( [ 'role' => 'author' ] );
+		$chapter_id = $this->factory()->post->create( [
+			'post_author' => $author_id,
+			'post_content' => 'Private chapter content.',
+			'post_status' => 'publish',
+			'post_title' => 'Private chapter',
+			'post_type' => 'chapter',
+		] );
+		$post_id = $this->factory()->post->create( [
+			'post_author' => $author_id,
+			'post_content' => 'Private post content.',
+			'post_status' => 'publish',
+			'post_type' => 'post',
+		] );
+		$page_id = $this->factory()->post->create( [
+			'post_author' => $author_id,
+			'post_content' => 'Private page content.',
+			'post_status' => 'publish',
+			'post_type' => 'page',
+		] );
+		$attachment_id = $this->factory()->attachment->create_upload_object( __DIR__ . '/data/skates.jpg', $chapter_id );
+		$term = wp_insert_term( 'Private Contributor', 'contributor' );
+		$this->assertIsArray( $term );
+
+		update_option( 'blog_public', 0 );
+		wp_set_current_user( 0 );
+
+		$forbidden_endpoints = [
+			'/pressbooks/v2/chapters',
+			"/pressbooks/v2/chapters/{$chapter_id}",
+			'/pressbooks/v2/contributor',
+			"/pressbooks/v2/contributor/{$term['term_id']}",
+			"/wp/v2/media/{$attachment_id}",
+			'/wp/v2/search',
+			"/wp/v2/users/{$author_id}",
+		];
+		foreach ( $forbidden_endpoints as $endpoint ) {
+			$response = $server->dispatch( new \WP_REST_Request( 'GET', $endpoint ) );
+			$this->assertEquals( 401, $response->get_status(), $endpoint );
+			$this->assertEquals( 'rest_forbidden', $response->get_data()['code'], $endpoint );
+		}
+
+		$hidden_endpoints = [
+			"/wp/v2/posts/{$post_id}",
+			"/wp/v2/pages/{$page_id}",
+		];
+		foreach ( $hidden_endpoints as $endpoint ) {
+			$response = $server->dispatch( new \WP_REST_Request( 'GET', $endpoint ) );
+			$this->assertEquals( 404, $response->get_status(), $endpoint );
+		}
+
+		update_option( 'blog_public', 1 );
+		$public_endpoints = [
+			"/pressbooks/v2/chapters/{$chapter_id}",
+			"/pressbooks/v2/contributor/{$term['term_id']}",
+			"/wp/v2/media/{$attachment_id}",
+		];
+		foreach ( $public_endpoints as $endpoint ) {
+			$response = $server->dispatch( new \WP_REST_Request( 'GET', $endpoint ) );
+			$this->assertEquals( 200, $response->get_status(), $endpoint );
+		}
+
+		update_option( 'blog_public', 0 );
+		$editor_id = $this->factory()->user->create( [ 'role' => 'editor' ] );
+		wp_set_current_user( $editor_id );
+		$response = $server->dispatch( new \WP_REST_Request( 'GET', "/pressbooks/v2/chapters/{$chapter_id}" ) );
+		$this->assertEquals( 200, $response->get_status() );
+		$response = $server->dispatch( new \WP_REST_Request( 'GET', "/pressbooks/v2/contributor/{$term['term_id']}" ) );
+		$this->assertEquals( 200, $response->get_status() );
+	}
+
+	/**
+	 * @group api
+	 */
 	public function test_partsEndpoint() {
 		$server = $this->_setupBookApi();
 
@@ -861,7 +938,8 @@ class ApiTest extends \WP_UnitTestCase {
 		$request = new \WP_REST_Request( 'GET', '/pressbooks/v2/back-matter/' . $protected_post_id );
 		$response = $server->dispatch( $request );
 		$data = $response->get_data();
-		$this->assertEmpty( $data['content']['raw'] );
+		$this->assertEquals( 401, $response->get_status() );
+		$this->assertEquals( 'rest_forbidden', $data['code'] );
 
 		add_filter( 'pb_set_api_items_permission', '__return_true' );
 

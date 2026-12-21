@@ -3,6 +3,7 @@
 namespace Pressbooks\Api;
 
 use Pressbooks\Admin\Network\SharingAndPrivacyOptions;
+use Pressbooks\Book;
 use function Pressbooks\Utility\str_starts_with;
 
 /**
@@ -32,6 +33,10 @@ function add_help_link( $response ) {
  * @see https://developer.wordpress.org/rest-api/extending-the-rest-api/
  */
 function init_book() {
+	if ( Book::isBook() ) {
+		add_filter( 'rest_endpoints', __NAMESPACE__ . '\\hide_endpoints_from_book' );
+		add_filter( 'rest_request_before_callbacks', __NAMESPACE__ . '\\enforce_private_book_rest_access', 10, 3 );
+	}
 
 	// Register TOC
 	( new Endpoints\Controller\Toc() )->register_routes();
@@ -269,6 +274,46 @@ function batch_serve_request( $request ) {
 		$responses[] = $result;
 	}
 	return $responses;
+}
+
+/**
+ * Determine whether the current request may read book data through the REST API.
+ *
+ * @return bool
+ */
+function can_access_book_rest_api(): bool {
+	return current_user_can( 'edit_posts' ) || (bool) get_option( 'blog_public' );
+}
+
+/**
+ * Enforce book privacy before a WordPress core REST callback is invoked.
+ *
+ * @param mixed $response Response to replace the requested version with. Can be anything
+ *                        a normal endpoint can return, or null to not hijack the request.
+ * @param array $handler Route handler used for the request.
+ * @param \WP_REST_Request $request Request used to generate the response.
+ *
+ * @return mixed|\WP_Error
+ */
+function enforce_private_book_rest_access( $response, $handler, $request ) {
+	$route = $request->get_route();
+	if ( $route !== '/wp/v2' && ! str_starts_with( $route, '/wp/v2/' ) ) {
+		return $response;
+	}
+
+	if ( is_wp_error( $response ) || can_access_book_rest_api() ) {
+		return $response;
+	}
+
+	if ( has_filter( 'pb_set_api_items_permission' ) && apply_filters( 'pb_set_api_items_permission', false ) ) {
+		return $response;
+	}
+
+	return new \WP_Error(
+		'rest_forbidden',
+		__( 'Sorry, you are not allowed to do that.', 'pressbooks' ),
+		[ 'status' => rest_authorization_required_code() ]
+	);
 }
 
 /**

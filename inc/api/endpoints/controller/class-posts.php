@@ -141,8 +141,10 @@ class Posts extends \WP_REST_Posts_Controller {
 		if ( has_filter( 'pb_set_api_items_permission' ) && apply_filters( 'pb_set_api_items_permission', false ) ) {
 			return true;
 		}
-		return current_user_can( 'edit_posts' ) || get_option( 'blog_public' ) ||
-			parent::get_items_permissions_check( $request );
+		if ( ! \Pressbooks\Api\can_access_book_rest_api() ) {
+			return false;
+		}
+		return parent::get_items_permissions_check( $request );
 	}
 
 	/**
@@ -153,6 +155,9 @@ class Posts extends \WP_REST_Posts_Controller {
 	public function check_read_permission( $post ) {
 		if ( has_filter( 'pb_set_api_items_permission' ) && apply_filters( 'pb_set_api_items_permission', false ) ) {
 			return true;
+		}
+		if ( ! \Pressbooks\Api\can_access_book_rest_api() ) {
+			return false;
 		}
 		return parent::check_read_permission( $post ) ||
 			current_user_can( 'edit_posts' ) ||
