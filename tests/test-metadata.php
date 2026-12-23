@@ -522,7 +522,8 @@ class MetadataTest extends \WP_UnitTestCase {
 		$this->metadata->upgradeToPressbooksFive();
 		$this->assertEquals( \Pressbooks\Taxonomy::VERSION, get_option( 'pressbooks_taxonomy_version' ) );
 		$content = get_post_field( 'post_content', $pid );
-		$this->assertStringContainsString( '<iframe width="560" height="315" src="https://www.youtube.com/embed/JgIhGTpKTwM" frameborder="0"></iframe>', $content );
+		// Newer WordPress normalizes saved HTML (e.g. sorts attributes), so don't depend on attribute order
+		$this->assertMatchesRegularExpression( '~<iframe[^>]+src="https://www\.youtube\.com/embed/JgIhGTpKTwM"[^>]*></iframe>~', $content );
 	}
 
 	/**
