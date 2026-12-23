@@ -92,13 +92,13 @@ class Admin_LafTest extends \WP_UnitTestCase {
 		init_css_js();
 
 		$new_post['post_type'] = 'chapter';
-		$GLOBALS['post'] = get_post( $this->factory()->post->create_object( $new_post ) );
+		$GLOBALS['post'] = get_post( $this->factory()->post->create( $new_post ) );
 		$GLOBALS['current_screen'] = WP_Screen::get( 'chapter' );
 		do_action( 'admin_enqueue_scripts', 'post.php' );
 		$this->assertContains( 'pb-post-visibility', $wp_scripts->queue );
 
 		$new_post['post_type'] = 'back-matter';
-		$GLOBALS['post'] = get_post( $this->factory()->post->create_object( $new_post ) );
+		$GLOBALS['post'] = get_post( $this->factory()->post->create( $new_post ) );
 		$GLOBALS['current_screen'] = WP_Screen::get( 'back-matter' );
 		do_action( 'admin_enqueue_scripts', 'post.php' );
 		$this->assertContains( 'pb-post-back-matter', $wp_scripts->queue );
@@ -109,7 +109,7 @@ class Admin_LafTest extends \WP_UnitTestCase {
 		$this->assertContains( 'pb-metadata', $wp_scripts->queue );
 
 		$new_post['post_type'] = 'post';
-		$GLOBALS['post'] = get_post( $this->factory()->post->create_object( $new_post ) );
+		$GLOBALS['post'] = get_post( $this->factory()->post->create( $new_post ) );
 		$GLOBALS['current_screen'] = WP_Screen::get( 'post' );
 		do_action( 'admin_enqueue_scripts', 'toplevel_page_pb_organize' );
 		$this->assertContains( 'pb-organize', $wp_scripts->queue );
@@ -154,7 +154,7 @@ class Admin_LafTest extends \WP_UnitTestCase {
 		$this->assertArrayHasKey( 'pb-null', $submenu );
 		$this->assertContains( 'Clone a Book', $submenu['pb-null'][0] );
 		$new_post['post_type'] = 'post';
-		$GLOBALS['post'] = get_post( $this->factory()->post->create_object( $new_post ) );
+		$GLOBALS['post'] = get_post( $this->factory()->post->create( $new_post ) );
 		$GLOBALS['current_screen'] = WP_Screen::get( 'post' );
 		init_css_js();
 		do_action( 'admin_enqueue_scripts', 'admin_page_pb_cloner' );
