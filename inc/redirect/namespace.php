@@ -488,8 +488,8 @@ function break_reset_password_loop( $redirect_to, $requested_redirect_to, $user 
  *
  * @internal Kept small and side-effect free to simplify unit testing and reuse.
  */
-function is_admin_or_dashboard_redirect( string $redirect_to, string $requested_redirect_to ): bool {
-	if ( $redirect_to === admin_url() || $redirect_to === $requested_redirect_to ) {
+function is_admin_or_dashboard_redirect( string $redirect_to ): bool {
+	if ( $redirect_to === admin_url() ) {
 		return true;
 	}
 
@@ -559,7 +559,7 @@ function handle_dashboard_redirect( string $redirect_to, string $requested_redir
 
 	$is_book_context = Book::isBook();
 
-	if ( ! is_admin_or_dashboard_redirect( $redirect_to, $requested_redirect_to ) && ! $is_book_context ) {
+	if ( ! is_admin_or_dashboard_redirect( $redirect_to ) && ! $is_book_context ) {
 		return $redirect_to;
 	}
 
