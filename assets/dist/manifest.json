@@ -276,13 +276,13 @@
     ]
   },
   "assets/src/scripts/select2.js": {
-    "file": "assets/select2-CcgYbemt.js",
+    "file": "assets/select2-2ScMnP3-.js",
     "name": "select2",
     "src": "assets/src/scripts/select2.js",
     "isEntry": true,
     "imports": [
-      "_jquery.bundler-require-wrapper-CKDLgtpV.js",
-      "__commonjsHelpers-DsqdWQfm.js"
+      "__commonjsHelpers-DsqdWQfm.js",
+      "_jquery.bundler-require-wrapper-CKDLgtpV.js"
     ],
     "css": [
       "assets/select2-Dav-ab6K.css"
