@@ -165,6 +165,22 @@ class RedirectTest extends \WP_UnitTestCase {
 	 * @test
 	 * @group redirect
 	 */
+	public function it_preserves_the_requested_redirect_for_regular_users(): void {
+		$user = get_userdata(
+			$this->factory()->user->create( [ 'role' => 'subscriber' ] )
+		);
+		$redirect_to = home_url( '/about' );
+
+		$this->assertSame(
+			$redirect_to,
+			\Pressbooks\Redirect\handle_dashboard_redirect( $redirect_to, $redirect_to, $user )
+		);
+	}
+
+	/**
+	 * @test
+	 * @group redirect
+	 */
 	public function it_redirects_regular_users_to_the_new_user_dashboard(): void {
 		$user = get_userdata(
 			$this->factory()->user->create( [ 'role' => 'subscriber' ] )
