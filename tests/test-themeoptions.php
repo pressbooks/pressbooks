@@ -73,4 +73,44 @@ class ThemeOptionsTest extends \WP_UnitTestCase {
 		$this->assertArrayHasKey( 'pdf_body_font_size', $val );
 		$this->assertNotEquals( 9999, $val['pdf_body_font_size'] );
 	}
+
+	/**
+	 * @group themeoptions
+	 */
+	public function test_renderCollapseSections() {
+		$args = [ __( 'Collapse sections in webbook', 'pressbooks' ) ];
+
+		$options = new \Pressbooks\Modules\ThemeOptions\WebOptions( [ 'collapse_sections' => 1 ] );
+		unset( $options->options['part_title'] );
+		ob_start();
+		$options->renderCollapseSections( $args );
+		$buffer = ob_get_clean();
+		$this->assertStringContainsString( 'name="pressbooks_theme_options_web[collapse_sections]"', $buffer );
+		$this->assertMatchesRegularExpression( "/checked=['\"]checked['\"]/", $buffer );
+
+		$options = new \Pressbooks\Modules\ThemeOptions\WebOptions(
+			[
+				'collapse_sections' => 1,
+				'part_title' => 1,
+			]
+		);
+		ob_start();
+		$options->renderCollapseSections( $args );
+		$buffer = ob_get_clean();
+		$this->assertMatchesRegularExpression( "/checked=['\"]checked['\"]/", $buffer );
+
+		$options = new \Pressbooks\Modules\ThemeOptions\WebOptions( [ 'part_title' => 1 ] );
+		unset( $options->options['collapse_sections'] );
+		ob_start();
+		$options->renderCollapseSections( $args );
+		$buffer = ob_get_clean();
+		$this->assertStringNotContainsString( 'checked=', $buffer );
+
+		$options = new \Pressbooks\Modules\ThemeOptions\WebOptions( [] );
+		unset( $options->options['part_title'], $options->options['collapse_sections'] );
+		ob_start();
+		$options->renderCollapseSections( $args );
+		$buffer = ob_get_clean();
+		$this->assertStringNotContainsString( 'checked=', $buffer );
+	}
 }
