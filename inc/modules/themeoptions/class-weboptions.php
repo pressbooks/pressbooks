@@ -348,7 +348,7 @@ class WebOptions extends \Pressbooks\Options {
 				'id' => 'collapse_sections',
 				'name' => 'pressbooks_theme_options_' . $this->getSlug(),
 				'option' => 'collapse_sections',
-				'value' => ( isset( $this->options['part_title'] ) ) ? $this->options['collapse_sections'] : '',
+				'value' => $this->options['collapse_sections'] ?? '',
 				'label' => $args[0],
 			]
 		);
