@@ -52,6 +52,10 @@ class Admin_CoverGeneratorTest extends \WP_UnitTestCase {
 		$hooks_suffix = get_plugin_page_hookname( 'pressbooks_cg', 'pb_export' );
 		generator_css_js( $hooks_suffix );
 		$this->assertContains( 'cg/js', $wp_scripts->queue );
+		$script = $wp_scripts->registered['color-picker'];
+		$this->assertSame( 'pressbooks', $script->textdomain );
+		$this->assertSame( PB_PLUGIN_DIR . 'languages', $script->translations_path );
+		$this->assertContains( 'wp-i18n', $script->deps );
 	}
 
 	/**

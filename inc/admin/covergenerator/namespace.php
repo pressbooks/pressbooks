@@ -33,6 +33,7 @@ function generator_css_js( $hooks_suffix ) {
 		$assets = app( 'Assets' );
 		wp_enqueue_media();
 		$assets->enqueue( 'assets/src/scripts/color-picker.js', 'color-picker' );
+		wp_set_script_translations( 'color-picker', 'pressbooks', PB_PLUGIN_DIR . 'languages' );
 		$assets->enqueue( 'assets/src/scripts/covergenerator.js', 'cg/js', [
 			'dependencies' => [
 				'jquery',

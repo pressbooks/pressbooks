@@ -1197,10 +1197,12 @@ function init_css_js(): void {
 			case 'pb_catalog':
 				$assets->enqueue( 'assets/src/scripts/catalog.js', 'pressbooks-catalog' );
 				$assets->enqueue( 'assets/src/scripts/color-picker.js', 'color-picker' );
+				wp_set_script_translations( 'color-picker', 'pressbooks', PB_PLUGIN_DIR . 'languages' );
 				$assets->enqueue( 'assets/src/scripts/select2.js', 'select2-js' );
 				break;
 			case 'pressbooks_theme_options':
 				$assets->enqueue( 'assets/src/scripts/color-picker.js', 'color-picker' );
+				wp_set_script_translations( 'color-picker', 'pressbooks', PB_PLUGIN_DIR . 'languages' );
 				$assets->enqueue( 'assets/src/scripts/theme-options.js', 'theme-options-js', [ 'jquery' ] );
 				break;
 			case 'pressbooks_export_options':
@@ -1230,6 +1232,7 @@ function init_css_js(): void {
 	$assets->enqueue('assets/src/scripts/a11y.js', 'pb-a11y', [
 		'dependencies' => [ 'jquery', 'wp-i18n' ],
 	]);
+	wp_set_script_translations( 'pb-a11y', 'pressbooks', PB_PLUGIN_DIR . 'languages' );
 
 	/*
 	 * WP 7.0 control-sizing compat (CORE-012) — restore WordPress 6.9.x admin
