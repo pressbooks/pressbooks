@@ -90,6 +90,8 @@ class Admin_LafTest extends \WP_UnitTestCase {
 
 		global $wp_scripts, $wp_styles;
 		init_css_js();
+		$this->assertSame( 'pressbooks', $wp_scripts->registered['pb-a11y']->textdomain );
+		$this->assertSame( PB_PLUGIN_DIR . 'languages', $wp_scripts->registered['pb-a11y']->translations_path );
 
 		$new_post['post_type'] = 'chapter';
 		$GLOBALS['post'] = get_post( $this->factory()->post->create_object( $new_post ) );
@@ -121,6 +123,27 @@ class Admin_LafTest extends \WP_UnitTestCase {
 		$this->assertContains( 'pb-import', $wp_scripts->queue );
 
 		unset( $GLOBALS['post'], $GLOBALS['current_screen'] ); // Cleanup
+	}
+
+	/**
+	 * @dataProvider color_picker_pages
+	 */
+	function test_color_picker_translations( $page ) {
+		$this->_book();
+		$_REQUEST['page'] = $page;
+		try {
+			init_css_js();
+			$script = wp_scripts()->registered['color-picker'];
+			$this->assertSame( 'pressbooks', $script->textdomain );
+			$this->assertSame( PB_PLUGIN_DIR . 'languages', $script->translations_path );
+			$this->assertContains( 'wp-i18n', $script->deps );
+		} finally {
+			unset( $_REQUEST['page'] );
+		}
+	}
+
+	public static function color_picker_pages() {
+		return [ [ 'pb_catalog' ], [ 'pressbooks_theme_options' ] ];
 	}
 
 	/**
