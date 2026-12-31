@@ -392,7 +392,7 @@ function handle_exports_submit(): void {
 
 	if ( $has_successful_queues ) {
 		wp_send_json_success( [
-			'message' => sprintf( _n( '%d export job queued.', '%d export jobs processed.', $successfully_queued_count, 'pressbooks' ), $successfully_queued_count ),
+			'message' => sprintf( _n( '%d export job queued.', '%d export jobs queued.', $successfully_queued_count, 'pressbooks' ), $successfully_queued_count ),
 			'results' => $results,
 			'reload_on_complete' => true,
 			'total_jobs' => $successfully_queued_count,

@@ -9,7 +9,6 @@ class Invitations {
 		global $wpdb;
 
 		$user_id = get_current_user_id();
-		$current_blog_id = get_current_blog_id();
 
 		$invitations = $wpdb->get_results(
 			$wpdb->prepare(
@@ -20,24 +19,23 @@ class Invitations {
 		);
 
 		return collect( $invitations )
-			->map(function ( $invitation ) use ( $current_blog_id ) {
+			->map(function ( $invitation ) {
 				$metadata = maybe_unserialize( $invitation->meta_value );
 
 				switch_to_blog( $metadata['blog_id'] );
 
-				$article = preg_match( '/^[aeiou]/i', $metadata['role'] )
-					? __( 'an', 'pressbooks' )
-					: __( 'a', 'pressbooks' );
+				$role_name = wp_roles()->get_names()[ $metadata['role'] ] ?? $metadata['role'];
+				$role = translate_user_role( $role_name );
 
 				$url = home_url();
 				$title = get_site_meta( $metadata['blog_id'], 'pb_title', true );
 				$accept_link = home_url( "/newbloguser/{$metadata['key']}" );
 
-				switch_to_blog( $current_blog_id );
+				restore_current_blog();
 
 				return [
 					'accept_link' => $accept_link,
-					'role' => "{$article} {$metadata['role']}",
+					'role' => $role,
 					'book_url' => sprintf( '<a href="%1$s">%2$s</a>', $url, $title ),
 				];
 			});

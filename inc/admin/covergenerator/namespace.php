@@ -182,7 +182,7 @@ function cg_options_init() {
 		$_page,
 		'pressbooks_cg_design',
 		[
-			'uppercase' => 'UPPERCASE',
+			'uppercase' => __( 'UPPERCASE', 'pressbooks' ),
 			'titlecase' => __( 'Title Case', 'pressbooks' ),
 			'label_for' => 'text_transform',
 		]
