@@ -129,6 +129,7 @@ class EditorTest extends \WP_UnitTestCase {
 		$this->assertFalse( $x['table_row_advtab'] );
 		$this->assertTrue( $x['table_responsive_width'] );
 		$this->assertTrue( $x['table_appearance_options'] );
+		$this->assertTrue( $x['table_style_by_css'] );
 	}
 
 	/**
