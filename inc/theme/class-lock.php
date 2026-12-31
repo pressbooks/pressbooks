@@ -273,7 +273,7 @@ class Lock {
 					sprintf(
 						'<a href="%s">%s</a>',
 						admin_url( 'options-general.php?page=pressbooks_export_options' ),
-						'unlock your theme'
+						__( 'unlock your theme', 'pressbooks' )
 					)
 				);
 				\Pressbooks\Redirect\location( $redirect_url );

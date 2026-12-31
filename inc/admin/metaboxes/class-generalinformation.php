@@ -135,7 +135,7 @@ class GeneralInformation extends Metabox {
 			new Select(
 				name: 'pb_language',
 				label: __( 'Language', 'pressbooks' ),
-				description: __( 'This sets metadata in your ebook, making it easier to find in some stores. It also changes some system generated content for supported languages, such as the "Contents" header.', 'pressbooks' ) . '<br />' . sprintf( '<a href="https://www.transifex.com/pressbooks/pressbooks/">%s</a>', __( 'Help translate Pressbooks into your language!', 'pressbooks' ) ),
+				description: __( 'This sets metadata in your ebook, making it easier to find in some stores. It also changes some system generated content for supported languages, such as the "Contents" header.', 'pressbooks' ) . '<br />' . sprintf( '<a href="https://crowdin.com/project/pressbooks-open-source">%s</a>', __( 'Help translate Pressbooks into your language!', 'pressbooks' ) ),
 				options: \Pressbooks\L10n\supported_languages(),
 				default: 'en'
 			),
